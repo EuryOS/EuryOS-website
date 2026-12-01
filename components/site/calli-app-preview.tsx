@@ -1,7 +1,8 @@
 "use client"
 
-import Image from "next/image"
 import { Expand } from "lucide-react"
+
+import { PreviewImage, type PreviewPath } from "@/components/site/preview-image"
 
 import {
   Dialog,
@@ -13,7 +14,7 @@ import {
 
 type CalliAppPreviewProps = {
   name: string
-  src: string
+  src: PreviewPath
   width: number
   height: number
   description: string
@@ -34,11 +35,12 @@ function CalliAppPreview({
           aria-label={`Enlarge ${name} design preview`}
           className="group relative flex aspect-[3/2] w-full items-center justify-center overflow-hidden rounded-xl border border-border bg-muted/50 p-2.5 transition-colors outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
         >
-          <Image
+          <PreviewImage
             src={src}
             alt={description}
             width={width}
             height={height}
+            sizes="(min-width: 1152px) 330px, (min-width: 1024px) calc((100vw - 96px) / 3 - 22px), (min-width: 640px) calc((100vw - 72px) / 2 - 22px), calc(100vw - 70px)"
             className="h-auto w-full rounded-sm border border-black/10 shadow-sm"
           />
           <span
@@ -56,11 +58,12 @@ function CalliAppPreview({
             Calli design preview with example content.
           </DialogDescription>
         </div>
-        <Image
+        <PreviewImage
           src={src}
           alt={description}
           width={width}
           height={height}
+          sizes="(min-width: 1184px) 1104px, (min-width: 640px) calc(100vw - 80px), calc(100vw - 64px)"
           loading="eager"
           className="h-auto max-h-[72svh] w-full rounded-lg object-contain"
         />

@@ -1,0 +1,11 @@
+{
+  "/previews/devices/desktop-iris-light.webp": [384, 672, 1056, 1440],
+  "/previews/devices/desktop-iris-dark.webp": [384, 672, 1056, 1440],
+  "/previews/devices/tablet.webp": [384, 672, 1056],
+  "/previews/devices/phone.webp": [180, 360, 540],
+  "/previews/devices/watch.webp": [216],
+  "/previews/devices/hub.webp": [384, 672, 1056, 1344],
+  "/previews/calli-notes.webp": [384, 672, 1056, 1440],
+  "/previews/calli-mail.webp": [384, 672, 1056, 1440],
+  "/previews/calli-editor.webp": [384, 672, 1056, 1440]
+}

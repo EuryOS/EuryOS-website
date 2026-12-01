@@ -1,9 +1,11 @@
-import Image from "next/image"
-
 import { cn } from "@/lib/utils"
 import { House, Monitor, Smartphone, Tablet, Watch } from "lucide-react"
 
 import { CalliDesktop } from "@/components/site/calli-desktop"
+import {
+  PreviewImage,
+  devicePreviewSizes,
+} from "@/components/site/preview-image"
 import { Container, SectionHeading } from "@/components/site/primitives"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
@@ -58,7 +60,7 @@ const devices = [
       "The home panel brings room controls and everyday shortcuts together.",
     alt: "Calli Hub home showing the weather and controls for lights, temperature and sound.",
   },
-]
+] as const
 
 export function Devices() {
   return (
@@ -102,10 +104,12 @@ export function Devices() {
               className="mt-3 rounded-2xl focus-visible:ring-2 focus-visible:ring-ring"
             >
               <DeviceStage detail={detail}>
-                <Image
+                <PreviewImage
                   src={`/previews/devices/${id}.webp`}
                   width={width}
                   height={height}
+                  sizes={devicePreviewSizes(width, height)}
+                  includeOriginal={id === "watch"}
                   alt={alt}
                   className={cn(
                     "max-h-full w-auto max-w-full object-contain shadow-lg",

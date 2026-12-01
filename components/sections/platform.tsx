@@ -35,7 +35,7 @@ const apps = [
       "Calli Editor with a project tree, three file tabs, and a Rust source file open.",
     caption: "Move between project files in a tabbed workspace.",
   },
-]
+] as const
 
 function Platform() {
   return (

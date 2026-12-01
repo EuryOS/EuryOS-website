@@ -3,11 +3,9 @@ import Script from "next/script"
 import { Geist_Mono, Inter, Outfit } from "next/font/google"
 
 import "./globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
 import { StructuredData } from "@/components/site/structured-data"
 import { TallyPopupAccessibility } from "@/components/site/tally-popup-accessibility"
 import { cn } from "@/lib/utils"
-import { accentBootScript, defaultAccent } from "@/lib/calli-appearance"
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" })
 
@@ -82,8 +80,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+    { media: "(prefers-color-scheme: light)", color: "#f2f2ff" },
+    { media: "(prefers-color-scheme: dark)", color: "#13131c" },
   ],
 }
 
@@ -95,8 +93,6 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-calli-accent={defaultAccent}
-      suppressHydrationWarning
       className={cn(
         "antialiased",
         fontMono.variable,
@@ -106,18 +102,13 @@ export default function RootLayout({
       )}
     >
       <body>
-        <Script id="calli-accent" strategy="beforeInteractive">
-          {accentBootScript}
-        </Script>
         <StructuredData />
-        <ThemeProvider>
-          {children}
-          <TallyPopupAccessibility />
-          <Script
-            src="https://tally.so/widgets/embed.js"
-            strategy="afterInteractive"
-          />
-        </ThemeProvider>
+        {children}
+        <TallyPopupAccessibility />
+        <Script
+          src="https://tally.so/widgets/embed.js"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   )

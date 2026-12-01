@@ -16,7 +16,6 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet"
 import { EuryWordmark } from "@/components/site/logo"
-import { AppearanceMenu } from "@/components/site/appearance-menu"
 import { TallySignupButton } from "@/components/site/tally-signup"
 
 function useScrolled(threshold = 8) {
@@ -71,7 +70,6 @@ function Navbar() {
           </nav>
 
           <div className="flex items-center gap-1">
-            <AppearanceMenu />
             <TallySignupButton
               size="sm"
               className="hidden h-10 rounded-full px-4 sm:inline-flex"

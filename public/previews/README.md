@@ -34,11 +34,18 @@ components.
 
 The demo's Desktop scene composes Calli's reference window, wallpaper and dock
 with sample content and Lucide glyphs. Tablet, Phone, Watch and Hub are captured directly from their
-reference stories. The Desktop image follows the site's appearance controls.
-Other device previews show the original captured schemes.
+reference stories. The desktop preview uses Iris and follows the visitor’s light or dark device
+setting. The other devices show their original captured schemes.
 
 With the same design-reference Storybook running in development mode, run
 `node scripts/capture-calli-devices.mjs` from the website checkout. It accepts
 the same optional path and URL as the app capture script. It registers the
 temporary Desktop story just for the capture and records the source in
 `devices/source.json`.
+
+## Responsive sizes
+
+After refreshing either set of captures, run `node scripts/resize-calli-previews.mjs`
+to regenerate the smaller WebP variants. The static site lets the browser
+choose a variant using the rendered width and pixel density. The app preview
+dialogs link to the original files for a full-size view.
