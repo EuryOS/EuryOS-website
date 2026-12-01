@@ -1,12 +1,12 @@
 "use client"
 
-import { ArrowRight, LockKeyhole, RotateCw } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 
 import { siteConfig } from "@/lib/site"
 import { Button } from "@/components/ui/button"
 import { TallySignupButton } from "@/components/site/tally-signup"
 import { Container } from "@/components/site/primitives"
-import { Reveal, Stagger, StaggerItem } from "@/components/site/reveal"
+import { Stagger, StaggerItem } from "@/components/site/reveal"
 import { CalliDesktop } from "@/components/site/calli-desktop"
 
 function HeroBackground() {
@@ -39,7 +39,7 @@ function Pill() {
         {siteConfig.version}
       </span>
       <span className="text-muted-foreground">
-        Design preview · see what we&apos;re building
+        See what we&apos;re building
       </span>
       <ArrowRight className="size-3.5 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
     </a>
@@ -48,7 +48,7 @@ function Pill() {
 
 function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden pt-32 pb-20 sm:pt-40">
+    <section id="top" className="relative overflow-hidden pt-28 pb-20 sm:pt-32">
       <HeroBackground />
       <Container className="relative">
         <Stagger
@@ -85,31 +85,12 @@ function Hero() {
               <a href="#why">See how it works</a>
             </Button>
           </StaggerItem>
-          <StaggerItem className="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-muted-foreground">
-            {[
-              ["Permission requests", LockKeyhole],
-              ["Isolated apps", RotateCw],
-            ].map(([label, Icon]) => (
-              <span
-                key={label as string}
-                className="inline-flex items-center gap-1.5"
-              >
-                <Icon className="size-3.5 text-brand" />
-                {label as string}
-              </span>
-            ))}
-          </StaggerItem>
         </Stagger>
       </Container>
 
-      <Reveal delay={0.3} className="relative">
-        <Container className="relative mt-14 max-w-5xl sm:mt-16">
-          <CalliDesktop />
-          <p className="mt-4 text-center text-xs text-muted-foreground">
-            Calli desktop composition · captured app prototypes · design preview
-          </p>
-        </Container>
-      </Reveal>
+      <Container className="relative mt-12 max-w-5xl sm:mt-14">
+        <CalliDesktop />
+      </Container>
     </section>
   )
 }

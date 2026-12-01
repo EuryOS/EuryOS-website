@@ -1,8 +1,12 @@
 "use client"
 
-import { motion, useReducedMotion, type Variants } from "motion/react"
+import { motion, type Variants } from "motion/react"
+
+import { cn } from "@/lib/utils"
 
 const EASE = [0.22, 1, 0.36, 1] as [number, number, number, number]
+const staticWhenReduced =
+  "motion-reduce:opacity-100! motion-reduce:transform-none!"
 
 const container: Variants = {
   hidden: {},
@@ -33,33 +37,39 @@ const caption: Variants = {
  * A visual concept for an isolated component recovery path.
  */
 function SelfHealing() {
-  const reduce = useReducedMotion()
-
   return (
     <motion.div
-      variants={reduce ? undefined : container}
-      initial={reduce ? false : "hidden"}
-      whileInView={reduce ? undefined : "show"}
+      variants={container}
+      initial="hidden"
+      whileInView="show"
       viewport={{ once: true, margin: "-60px" }}
     >
       <div className="flex flex-wrap items-center gap-2 text-muted-foreground">
         <motion.span
-          variants={reduce ? undefined : crashed}
-          className="rounded-md border border-destructive/40 bg-destructive/10 px-2 py-1 text-destructive"
+          variants={crashed}
+          className={cn(
+            staticWhenReduced,
+            "rounded-md border border-destructive/40 bg-destructive/10 px-2 py-1 text-destructive"
+          )}
         >
           component fails
         </motion.span>
-        <motion.span variants={reduce ? undefined : arrow}>→</motion.span>
+        <motion.span variants={arrow} className={staticWhenReduced}>
+          →
+        </motion.span>
         <motion.span
-          variants={reduce ? undefined : restarted}
-          className="rounded-md border border-success/20 bg-success/5 px-2 py-1 text-success"
+          variants={restarted}
+          className={cn(
+            staticWhenReduced,
+            "rounded-md border border-success/20 bg-success/5 px-2 py-1 text-success"
+          )}
         >
           recovery attempt
         </motion.span>
       </div>
       <motion.div
-        variants={reduce ? undefined : caption}
-        className="mt-3 text-muted-foreground"
+        variants={caption}
+        className={cn(staticWhenReduced, "mt-3 text-muted-foreground")}
       >
         intended behavior · implementation details still being defined
       </motion.div>

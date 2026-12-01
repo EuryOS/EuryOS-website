@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { Menu } from "lucide-react"
-import { motion, useReducedMotion } from "motion/react"
+import { motion } from "motion/react"
 
 import { cn } from "@/lib/utils"
 import { navLinks, siteConfig } from "@/lib/site"
@@ -33,12 +33,11 @@ function useScrolled(threshold = 8) {
 function Navbar() {
   const scrolled = useScrolled()
   const [open, setOpen] = React.useState(false)
-  const reduce = useReducedMotion()
 
   return (
     <motion.header
-      className="fixed inset-x-0 top-0 z-50"
-      initial={reduce ? false : { opacity: 0, y: -12 }}
+      className="fixed inset-x-0 top-0 z-50 motion-reduce:transform-none! motion-reduce:opacity-100!"
+      initial={{ opacity: 0, y: -12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
     >

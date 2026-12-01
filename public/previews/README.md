@@ -1,25 +1,33 @@
-# Calli previews
+# Calli design previews
 
-The app images are renderer captures of Calli's Notes, Mail and code editor
-design prototypes, cropped to their complete windows. Content is fictional.
-The hero combines these captures with a website rendering of Calli's floating
-status controls and compact dock. It is a desktop composition, not evidence
-that these apps run together on EuryOS.
+The homepage images come from the React Storybook in `calli-ui/design-reference`.
+The hero shows Dash with Quick settings and Notifications. On small screens the
+image focuses on Quick settings. The gallery shows the complete Notes, Mail and
+Editor windows with fictional content.
 
-`calli-wallpaper.webp` comes from the project owner's original `arcs-dawn.png`.
-See `calli-shell/assets/wallpapers/calli/README.md` for its provenance.
-`source.json` records the Calli source revision, viewport and crop coordinates.
-App captures use lossless WebP; the wallpaper uses quality 88.
+The captures use the Iris palette and Facets wallpaper. The selected stories
+use Calli’s wallpaper and Lucide glyphs. App icons and album covers from
+Storybook’s third-party fixtures are excluded. `source.json` records the source
+revision, stories, theme settings, crop and exported dimensions.
 
-To refresh the images, build Storybook in the sibling Calli checkout first:
+To refresh, install the website dependencies and start the design reference
+from a sibling `calli-ui` checkout:
 
 ```sh
-cd ../calli-shell
-cargo build -p storybook
-cd ../EuryOS-website
+cd ../calli-ui/design-reference
+pnpm install --frozen-lockfile
+pnpm exec playwright install chromium
+pnpm storybook
+```
+
+From the website checkout, run:
+
+```sh
 node scripts/capture-calli-previews.mjs
 ```
 
-An optional first argument selects another Calli checkout. The script captures
-headlessly and changes only this website's preview assets. If Calli's window or
-Storybook geometry changes, update the crop rectangles and inspect every image.
+The script accepts the path to the design-reference directory and the local
+Storybook URL as optional arguments, in that order. Use the same checkout for
+the path and the running Storybook. Inspect each image after recapturing. If
+the story geometry changes, check the compact crop and update the intrinsic
+dimensions in the website components.

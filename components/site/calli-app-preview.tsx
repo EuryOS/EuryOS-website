@@ -31,20 +31,19 @@ function CalliAppPreview({
       <DialogTrigger asChild>
         <button
           type="button"
-          aria-label={`Enlarge ${name} prototype`}
-          className="group relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-xl border border-border bg-[#f5f5f7] p-4 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background sm:p-5"
+          aria-label={`Enlarge ${name} design preview`}
+          className="group relative flex aspect-[3/2] w-full items-center justify-center overflow-hidden rounded-xl border border-border bg-muted/50 p-2.5 transition-colors outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
         >
           <Image
             src={src}
             alt={description}
             width={width}
             height={height}
-            sizes="(max-width: 639px) 100vw, (max-width: 1024px) 50vw, 384px"
-            className="max-h-full w-auto max-w-full rounded-md object-contain shadow-lg shadow-black/10"
+            className="h-auto w-full rounded-sm border border-black/10 shadow-sm"
           />
           <span
             aria-hidden="true"
-            className="absolute right-2 bottom-2 rounded-md border border-border bg-white p-1.5 text-[#6e6e73] transition-colors group-hover:text-[#1d1d1f]"
+            className="absolute right-2 bottom-2 rounded-md border border-border bg-background p-1.5 text-muted-foreground shadow-sm transition-colors group-hover:text-foreground"
           >
             <Expand className="size-3.5" />
           </span>
@@ -54,8 +53,7 @@ function CalliAppPreview({
         <div className="pr-10">
           <DialogTitle>{name}</DialogTitle>
           <DialogDescription className="mt-2">
-            Captured from the Calli app prototype. Example content; app
-            functionality is still in development.
+            Calli design preview with example content.
           </DialogDescription>
         </div>
         <Image
@@ -63,8 +61,8 @@ function CalliAppPreview({
           alt={description}
           width={width}
           height={height}
-          sizes="100vw"
-          className="mx-auto max-h-[72svh] w-auto max-w-full rounded-lg object-contain"
+          loading="eager"
+          className="h-auto max-h-[72svh] w-full rounded-lg object-contain"
         />
         <a
           href={src}

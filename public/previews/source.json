@@ -1,52 +1,55 @@
 {
-  "repository": "calli-shell",
-  "revision": "ce82730cb3a9497a5bb639074cf754767890fe2a",
-  "materialTier": "standard",
+  "repository": "calli-ui/design-reference",
+  "revision": "787bf1591a4fda93354f9751dfed3ed39cc45fa2",
+  "globals": {
+    "seed": "iris",
+    "wallpaper": "facets",
+    "chrome": "tonal",
+    "scheme": "light",
+    "acrylic": "on",
+    "input": "pointer"
+  },
   "backingScale": 2,
-  "appStatus": "Design prototypes with fictional content; not shipped EuryOS applications.",
-  "wallpaper": "assets/wallpapers/calli/arcs-dawn.png (original project-owner artwork)",
   "captures": [
     {
-      "name": "notes",
-      "story": "apps_text_editor",
-      "viewport": [
-        1280,
-        820
-      ],
+      "name": "dash",
+      "story": "calli-devices-desktop-launcher-and-overview--dash",
+      "selector": ".s-frame",
+      "width": 1920,
+      "height": 1200
+    },
+    {
+      "name": "dash-compact",
+      "source": "dash",
       "crop": {
-        "left": 744,
-        "top": 228,
-        "width": 1520,
-        "height": 1280
-      }
+        "left": 0,
+        "top": 0,
+        "width": 960,
+        "height": 990
+      },
+      "width": 960,
+      "height": 990
+    },
+    {
+      "name": "notes",
+      "story": "calli-apps-notes--notes",
+      "selector": ".c-window",
+      "width": 1840,
+      "height": 1080
     },
     {
       "name": "mail",
-      "story": "apps_email",
-      "viewport": [
-        1440,
-        900
-      ],
-      "crop": {
-        "left": 684,
-        "top": 328,
-        "width": 1960,
-        "height": 1240
-      }
+      "story": "calli-apps-email--inbox",
+      "selector": ".c-window",
+      "width": 2000,
+      "height": 1120
     },
     {
-      "name": "code",
-      "story": "apps_code_editor",
-      "viewport": [
-        1280,
-        820
-      ],
-      "crop": {
-        "left": 528,
-        "top": 248,
-        "width": 1952,
-        "height": 1240
-      }
+      "name": "editor",
+      "story": "calli-apps-editor--code-file",
+      "selector": ".c-window",
+      "width": 1840,
+      "height": 1080
     }
   ]
 }

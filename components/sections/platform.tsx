@@ -9,31 +9,31 @@ const apps = [
     icon: NotebookPen,
     name: "Notes",
     src: "/previews/calli-notes.webp",
-    width: 1520,
-    height: 1280,
+    width: 1840,
+    height: 1080,
     description:
-      "Calli Notes prototype with a searchable note list and an open Harbour notes document.",
-    caption: "A note list and a quiet place to write.",
+      "Calli Notes with a searchable sidebar and an open Thursday errands note.",
+    caption: "Search your notes and pick up where you left off.",
   },
   {
     icon: Mail,
     name: "Mail",
     src: "/previews/calli-mail.webp",
-    width: 1960,
-    height: 1240,
+    width: 2000,
+    height: 1120,
     description:
-      "Calli Mail prototype showing mailboxes, an inbox and an open example message in a three-pane layout.",
-    caption: "Mailboxes, messages, and a reading pane.",
+      "Calli Mail showing an inbox and an open message about a draft review.",
+    caption: "Browse mailboxes and read messages side by side.",
   },
   {
     icon: Code2,
-    name: "Code editor",
-    src: "/previews/calli-code.webp",
-    width: 1952,
-    height: 1240,
+    name: "Editor",
+    src: "/previews/calli-editor.webp",
+    width: 1840,
+    height: 1080,
     description:
-      "Calli code editor prototype showing a project tree, file tabs and a Rust source file.",
-    caption: "A project tree, file tabs, and room for code.",
+      "Calli Editor with a project tree, three file tabs, and a Rust source file open.",
+    caption: "Move between project files in a tabbed workspace.",
   },
 ]
 
@@ -47,15 +47,11 @@ function Platform() {
         <Reveal>
           <SectionHeading
             eyebrow="Meet Calli"
-            title="A computer that feels like a computer."
-            description="Calli is the desktop being built for EuryOS. These captures show its app design prototypes, with familiar windows and a shared visual language."
+            title="A familiar place to work."
+            description="Calli is the desktop we’re designing for EuryOS. Explore the design previews for Notes, Mail, and Editor."
           />
         </Reveal>
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
-          <p>App prototypes · example content</p>
-          <p>Select a preview to take a closer look</p>
-        </div>
-        <Stagger className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <Stagger className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {apps.map((app) => (
             <StaggerItem key={app.name}>
               <figure>
@@ -82,11 +78,6 @@ function Platform() {
             </StaggerItem>
           ))}
         </Stagger>
-        <p className="mt-8 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          These prototypes explore the interface. They do not establish app or
-          hardware compatibility; supported devices and release details are
-          still being defined.
-        </p>
       </Container>
     </section>
   )

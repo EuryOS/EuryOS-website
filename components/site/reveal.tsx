@@ -1,9 +1,12 @@
 "use client"
 
-import * as React from "react"
-import { motion, useReducedMotion, type Variants } from "motion/react"
+import { motion, type Variants } from "motion/react"
+
+import { cn } from "@/lib/utils"
 
 const EASE = [0.22, 1, 0.36, 1] as [number, number, number, number]
+const staticWhenReduced =
+  "motion-reduce:opacity-100! motion-reduce:transform-none!"
 
 type RevealProps = {
   children: React.ReactNode
@@ -27,12 +30,11 @@ function Reveal({
   x = 0,
   once = true,
 }: RevealProps) {
-  const reduce = useReducedMotion()
   return (
     <motion.div
-      className={className}
-      initial={reduce ? false : { opacity: 0, y, x }}
-      whileInView={reduce ? undefined : { opacity: 1, y: 0, x: 0 }}
+      className={cn(staticWhenReduced, className)}
+      initial={{ opacity: 0, y, x }}
+      whileInView={{ opacity: 1, y: 0, x: 0 }}
       viewport={{ once, margin: "-80px" }}
       transition={{ duration: 0.5, ease: EASE, delay }}
     >
@@ -68,7 +70,6 @@ function Stagger({
   trigger = "inView",
   once = true,
 }: StaggerProps) {
-  const reduce = useReducedMotion()
   const activate =
     trigger === "mount"
       ? { animate: "show" as const }
@@ -81,8 +82,8 @@ function Stagger({
     <motion.div
       className={className}
       variants={containerVariants}
-      initial={reduce ? false : "hidden"}
-      {...(reduce ? {} : activate)}
+      initial="hidden"
+      {...activate}
     >
       {children}
     </motion.div>
@@ -97,9 +98,11 @@ function StaggerItem({
   children: React.ReactNode
   className?: string
 }) {
-  const reduce = useReducedMotion()
   return (
-    <motion.div className={className} variants={reduce ? undefined : itemVariants}>
+    <motion.div
+      className={cn(staticWhenReduced, className)}
+      variants={itemVariants}
+    >
       {children}
     </motion.div>
   )
