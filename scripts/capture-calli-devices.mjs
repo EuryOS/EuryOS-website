@@ -23,18 +23,12 @@ const { chromium } = createRequire(resolve(reference, "package.json"))(
   "playwright"
 )
 
-const desktop = "calli-devices-desktop-website--workspace"
-const seeds = ["iris", "persimmon", "lagoon", "moss", "rose"]
-const captures = seeds.flatMap((seed) =>
-  ["light", "dark"].map((scheme) => ({
-    name: `desktop-${seed}-${scheme}`,
-    story: desktop,
+const captures = [
+  {
+    name: "desktop-iris-light",
+    story: "calli-devices-desktop-website--workspace",
     selector: ".s-frame",
-    seed,
-    scheme,
-  }))
-)
-captures.push(
+  },
   {
     name: "tablet",
     story: "calli-devices-tablet--app-switcher",
@@ -45,13 +39,18 @@ captures.push(
     story: "calli-devices-phone--lock-screen",
     selector: ".s-frame",
   },
-  { name: "watch", story: "calli-devices-watch--face", selector: ".s-frame" },
+  {
+    name: "watch-iris-light",
+    story: "calli-devices-watch--face",
+    selector: ".s-frame",
+    frameTheme: "CalliTonalTheme",
+  },
   {
     name: "hub",
     story: "calli-devices-hub-built-home-and-rooms--home-light",
     selector: ".h-screen",
-  }
-)
+  },
+]
 
 const revision = execFileSync("git", ["rev-parse", "HEAD"], {
   cwd: reference,
@@ -77,20 +76,13 @@ try {
     })
     await mkdir(output, { recursive: true })
     const source = []
-    for (const {
-      name,
-      story,
-      selector,
-      seed = settings.seed,
-      scheme = settings.scheme,
-    } of captures) {
-      const globals = { ...settings, seed, scheme }
+    for (const { name, story, selector, frameTheme } of captures) {
       const url = new URL("/iframe.html", base)
       url.searchParams.set("id", story)
       url.searchParams.set("viewMode", "story")
       url.searchParams.set(
         "globals",
-        Object.entries(globals)
+        Object.entries(settings)
           .map(([key, value]) => `${key}:${value}`)
           .join(";")
       )
@@ -99,7 +91,13 @@ try {
       })
       if (!response?.ok()) throw new Error(`Could not load ${story}`)
       const target = page.locator(selector).first()
-      await target.waitFor({ state: "visible", timeout: 12000 })
+      await target.waitFor({ state: "visible", timeout: 20000 })
+      // The reference Watch story defaults to dark. Capture its same face in Iris light.
+      if (frameTheme) {
+        await target.evaluate((frame, theme) => {
+          frame.setAttribute("data-calli-theme", theme)
+        }, frameTheme)
+      }
       await page.evaluate(() => document.fonts.ready.then(() => {}))
       const png = await target.screenshot({
         animations: "disabled",
@@ -112,7 +110,8 @@ try {
         name,
         story,
         selector,
-        globals,
+        globals: settings,
+        frameTheme,
         width: info.width,
         height: info.height,
       })

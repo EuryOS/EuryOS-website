@@ -19,7 +19,6 @@ export function CalliDesktop({
   return (
     <PreviewImage
       src="/previews/devices/desktop-iris-light.webp"
-      darkSrc="/previews/devices/desktop-iris-dark.webp"
       alt="Calli desktop with a left-edge dock and overlapping Notes and Files windows."
       width={width}
       height={height}

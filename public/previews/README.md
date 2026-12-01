@@ -32,10 +32,10 @@ components.
 
 ## Device previews
 
-The demo's Desktop scene composes Calli's reference window, wallpaper and dock
-with sample content and Lucide glyphs. Tablet, Phone, Watch and Hub are captured directly from their
-reference stories. The desktop preview uses Iris and follows the visitor’s light or dark device
-setting. The other devices show their original captured schemes.
+The desktop preview composes Calli’s reference window, wallpaper and dock with
+sample content and Lucide glyphs. Desktop, Tablet and Phone use Iris in light
+mode. Watch uses the reference watch face with Iris light tokens applied for
+the capture. Hub shows its day look and the status colors from the reference.
 
 With the same design-reference Storybook running in development mode, run
 `node scripts/capture-calli-devices.mjs` from the website checkout. It accepts

@@ -19,6 +19,7 @@ const desktop = {
 const devices = [
   {
     id: "tablet",
+    src: "/previews/devices/tablet.webp",
     name: "Tablet",
     icon: Tablet,
     width: 2048,
@@ -29,6 +30,7 @@ const devices = [
   },
   {
     id: "phone",
+    src: "/previews/devices/phone.webp",
     name: "Phone",
     icon: Smartphone,
     width: 780,
@@ -40,6 +42,7 @@ const devices = [
   },
   {
     id: "watch",
+    src: "/previews/devices/watch-iris-light.webp",
     name: "Watch",
     icon: Watch,
     width: 396,
@@ -51,6 +54,7 @@ const devices = [
   },
   {
     id: "hub",
+    src: "/previews/devices/hub.webp",
     name: "Hub",
     icon: House,
     width: 1596,
@@ -97,7 +101,7 @@ export function Devices() {
               <CalliDesktop className="max-h-full w-auto max-w-full border border-border shadow-lg" />
             </DeviceStage>
           </TabsContent>
-          {devices.map(({ id, width, height, alt, detail, bezel }) => (
+          {devices.map(({ id, src, width, height, alt, detail, bezel }) => (
             <TabsContent
               key={id}
               value={id}
@@ -105,7 +109,7 @@ export function Devices() {
             >
               <DeviceStage detail={detail}>
                 <PreviewImage
-                  src={`/previews/devices/${id}.webp`}
+                  src={src}
                   width={width}
                   height={height}
                   sizes={devicePreviewSizes(width, height)}

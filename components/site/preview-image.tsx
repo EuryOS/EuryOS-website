@@ -18,7 +18,6 @@ function previewSourceSet(
 
 type PreviewImageProps = {
   src: PreviewPath
-  darkSrc?: PreviewPath
   width: number
   height: number
   alt: string
@@ -31,7 +30,6 @@ type PreviewImageProps = {
 
 export function PreviewImage({
   src,
-  darkSrc,
   width,
   height,
   alt,
@@ -43,13 +41,6 @@ export function PreviewImage({
 }: PreviewImageProps) {
   return (
     <picture className="contents">
-      {darkSrc ? (
-        <source
-          media="(prefers-color-scheme: dark)"
-          sizes={sizes}
-          srcSet={previewSourceSet(darkSrc, width, includeOriginal)}
-        />
-      ) : null}
       <source
         sizes={sizes}
         srcSet={previewSourceSet(src, width, includeOriginal)}
