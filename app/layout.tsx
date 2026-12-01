@@ -7,6 +7,7 @@ import { ThemeProvider } from "@/components/theme-provider"
 import { StructuredData } from "@/components/site/structured-data"
 import { TallyPopupAccessibility } from "@/components/site/tally-popup-accessibility"
 import { cn } from "@/lib/utils"
+import { accentBootScript, defaultAccent } from "@/lib/calli-appearance"
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" })
 
@@ -94,6 +95,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-calli-accent={defaultAccent}
       suppressHydrationWarning
       className={cn(
         "antialiased",
@@ -104,6 +106,9 @@ export default function RootLayout({
       )}
     >
       <body>
+        <Script id="calli-accent" strategy="beforeInteractive">
+          {accentBootScript}
+        </Script>
         <StructuredData />
         <ThemeProvider>
           {children}

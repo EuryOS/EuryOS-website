@@ -9,7 +9,7 @@ const columns = [
     links: [
       { label: "Why EuryOS", href: "#why" },
       { label: "Architecture", href: "#architecture" },
-      { label: "Experience", href: "#experience" },
+      { label: "Devices", href: "#experience" },
       { label: "FAQ", href: "#faq" },
     ],
   },

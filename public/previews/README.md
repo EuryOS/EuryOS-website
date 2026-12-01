@@ -1,14 +1,12 @@
 # Calli design previews
 
-The homepage images come from the React Storybook in `calli-ui/design-reference`.
-The hero shows Dash with Quick settings and Notifications. On small screens the
-image focuses on Quick settings. The gallery shows the complete Notes, Mail and
-Editor windows with fictional content.
+The app gallery captures the complete Notes, Mail and Editor windows from the
+React Storybook in `calli-ui/design-reference`. The windows use fictional content.
 
 The captures use the Iris palette and Facets wallpaper. The selected stories
 use Calli’s wallpaper and Lucide glyphs. App icons and album covers from
 Storybook’s third-party fixtures are excluded. `source.json` records the source
-revision, stories, theme settings, crop and exported dimensions.
+revision, stories, theme settings and exported dimensions.
 
 To refresh, install the website dependencies and start the design reference
 from a sibling `calli-ui` checkout:
@@ -29,5 +27,18 @@ node scripts/capture-calli-previews.mjs
 The script accepts the path to the design-reference directory and the local
 Storybook URL as optional arguments, in that order. Use the same checkout for
 the path and the running Storybook. Inspect each image after recapturing. If
-the story geometry changes, check the compact crop and update the intrinsic
-dimensions in the website components.
+the story geometry changes, update the intrinsic dimensions in the website
+components.
+
+## Device previews
+
+The demo's Desktop scene composes Calli's reference window, wallpaper and dock
+with sample content and Lucide glyphs. Tablet, Phone, Watch and Hub are captured directly from their
+reference stories. The Desktop image follows the site's appearance controls.
+Other device previews show the original captured schemes.
+
+With the same design-reference Storybook running in development mode, run
+`node scripts/capture-calli-devices.mjs` from the website checkout. It accepts
+the same optional path and URL as the app capture script. It registers the
+temporary Desktop story just for the capture and records the source in
+`devices/source.json`.

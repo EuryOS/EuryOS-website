@@ -1,95 +1,47 @@
-"use client"
-
-import { ArrowRight } from "lucide-react"
-
-import { siteConfig } from "@/lib/site"
 import { Button } from "@/components/ui/button"
 import { TallySignupButton } from "@/components/site/tally-signup"
 import { Container } from "@/components/site/primitives"
-import { Stagger, StaggerItem } from "@/components/site/reveal"
 import { CalliDesktop } from "@/components/site/calli-desktop"
-
-function HeroBackground() {
-  return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
-    >
-      <div className="bg-grid mask-fade-b absolute inset-0 opacity-40" />
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 58% 42% at 50% 38%, var(--background) 0%, color-mix(in oklch, var(--background) 88%, transparent) 44%, transparent 76%)",
-        }}
-      />
-      <div className="absolute inset-x-0 top-0 h-px bg-border" />
-      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-background" />
-    </div>
-  )
-}
-
-function Pill() {
-  return (
-    <a
-      href="#why"
-      className="group inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-1.5 text-sm shadow-sm transition-colors hover:bg-muted"
-    >
-      <span className="inline-flex items-center rounded-md border border-border bg-muted px-2 py-0.5 font-mono text-xs font-medium tracking-wide text-foreground uppercase">
-        {siteConfig.version}
-      </span>
-      <span className="text-muted-foreground">
-        See what we&apos;re building
-      </span>
-      <ArrowRight className="size-3.5 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
-    </a>
-  )
-}
 
 function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden pt-28 pb-20 sm:pt-32">
-      <HeroBackground />
-      <Container className="relative">
-        <Stagger
-          trigger="mount"
-          className="flex flex-col items-center text-center"
-        >
-          <StaggerItem>
-            <Pill />
-          </StaggerItem>
-
-          <StaggerItem>
-            <h1 className="mt-7 max-w-4xl text-4xl leading-[1.05] font-semibold tracking-tight text-balance sm:text-6xl">
-              A familiar computer. <br className="hidden sm:block" />
-              Every app in its own space.
-            </h1>
-          </StaggerItem>
-
-          <StaggerItem>
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-pretty text-muted-foreground sm:text-lg">
-              EuryOS is being designed to give each app its own protected space,
-              ask before it reaches your files, camera, or network, and contain
-              failures so they are less likely to interrupt your work.
-            </p>
-          </StaggerItem>
-
-          <StaggerItem className="mt-9 flex flex-col items-center gap-3 sm:flex-row">
-            <TallySignupButton size="lg" className="h-11 px-5 text-[0.95rem]" />
+    <section
+      id="top"
+      className="relative isolate overflow-hidden bg-linear-to-b from-tint-surface/45 via-background to-background pt-28 pb-14 sm:pt-32 sm:pb-20"
+    >
+      <Container className="grid max-w-7xl items-center gap-9 lg:grid-cols-[minmax(20rem,0.74fr)_minmax(0,1.26fr)] lg:gap-12">
+        <div className="max-w-[36rem]">
+          <p className="mb-5 text-sm font-semibold text-primary">
+            EuryOS design preview
+          </p>
+          <h1 className="text-[clamp(2.5rem,4.4vw,3.85rem)] leading-[1.04] font-semibold tracking-[-0.053em] text-balance">
+            <span className="block">A familiar computer.</span>
+            <span className="block">Every app in its own space.</span>
+          </h1>
+          <p className="mt-5 max-w-[32rem] text-base leading-relaxed text-pretty text-muted-foreground sm:text-lg">
+            EuryOS is being designed to give each app its own protected space
+            and let you decide when it can reach your files, camera, or network.
+          </p>
+          <div className="mt-7 flex flex-wrap items-center gap-2.5">
+            <TallySignupButton size="lg" className="h-11 rounded-full px-5" />
             <Button
               asChild
+              variant="secondary"
               size="lg"
-              variant="outline"
-              className="h-11 px-5 text-[0.95rem]"
+              className="h-11 rounded-full px-5"
             >
-              <a href="#why">See how it works</a>
+              <a href="#experience">Explore Calli</a>
             </Button>
-          </StaggerItem>
-        </Stagger>
-      </Container>
-
-      <Container className="relative mt-12 max-w-5xl sm:mt-14">
-        <CalliDesktop />
+          </div>
+        </div>
+        <figure className="min-w-0">
+          <div className="rounded-[1.15rem] border border-border bg-card p-1.5 shadow-[0_20px_56px_-37px_color-mix(in_srgb,var(--primary)_55%,transparent)] sm:rounded-[1.45rem] sm:p-2">
+            <CalliDesktop hero className="rounded-[0.8rem] sm:rounded-[1rem]" />
+          </div>
+          <figcaption className="mt-3 text-center text-sm text-muted-foreground">
+            Calli desktop · design preview
+          </figcaption>
+        </figure>
       </Container>
     </section>
   )

@@ -12,25 +12,6 @@
   "backingScale": 2,
   "captures": [
     {
-      "name": "dash",
-      "story": "calli-devices-desktop-launcher-and-overview--dash",
-      "selector": ".s-frame",
-      "width": 1920,
-      "height": 1200
-    },
-    {
-      "name": "dash-compact",
-      "source": "dash",
-      "crop": {
-        "left": 0,
-        "top": 0,
-        "width": 960,
-        "height": 990
-      },
-      "width": 960,
-      "height": 990
-    },
-    {
       "name": "notes",
       "story": "calli-apps-notes--notes",
       "selector": ".c-window",

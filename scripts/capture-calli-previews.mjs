@@ -27,11 +27,6 @@ const globals = {
   input: "pointer",
 }
 const captures = [
-  {
-    name: "dash",
-    story: "calli-devices-desktop-launcher-and-overview--dash",
-    selector: ".s-frame",
-  },
   { name: "notes", story: "calli-apps-notes--notes", selector: ".c-window" },
   { name: "mail", story: "calli-apps-email--inbox", selector: ".c-window" },
   {
@@ -40,11 +35,6 @@ const captures = [
     selector: ".c-window",
   },
 ]
-const compact = {
-  name: "dash-compact",
-  source: "dash",
-  crop: { left: 0, top: 0, width: 960, height: 990 },
-}
 const backingScale = 2
 const revision = execFileSync("git", ["rev-parse", "HEAD"], {
   cwd: reference,
@@ -80,19 +70,8 @@ try {
     const png = await subject.screenshot({ animations: "disabled" })
     previews.push({
       ...capture,
-      data: await sharp(png)
-        .webp(capture.name === "dash" ? { quality: 90 } : { lossless: true })
-        .toBuffer(),
+      data: await sharp(png).webp({ lossless: true }).toBuffer(),
     })
-    if (capture.name === compact.source) {
-      previews.push({
-        ...compact,
-        data: await sharp(png)
-          .extract(compact.crop)
-          .webp({ quality: 90 })
-          .toBuffer(),
-      })
-    }
   }
 
   await mkdir(output, { recursive: true })

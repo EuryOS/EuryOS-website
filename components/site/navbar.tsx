@@ -16,7 +16,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet"
 import { EuryWordmark } from "@/components/site/logo"
-import { ThemeToggle } from "@/components/site/theme-toggle"
+import { AppearanceMenu } from "@/components/site/appearance-menu"
 import { TallySignupButton } from "@/components/site/tally-signup"
 
 function useScrolled(threshold = 8) {
@@ -45,11 +45,11 @@ function Navbar() {
         className={cn(
           "transition-all duration-300",
           scrolled
-            ? "border-b border-border/70 bg-background/70 backdrop-blur-xl"
+            ? "border-b border-border/70 bg-card/90 backdrop-blur-xl"
             : "border-b border-transparent bg-transparent"
         )}
       >
-        <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between px-6">
+        <div className="mx-auto flex h-14 w-full max-w-7xl items-center justify-between gap-3 px-4 sm:h-16 sm:px-6">
           <a
             href="#top"
             className="rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
@@ -58,7 +58,7 @@ function Navbar() {
             <EuryWordmark />
           </a>
 
-          <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 md:flex">
+          <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 lg:flex">
             {navLinks.map((link) => (
               <a
                 key={link.href}
@@ -71,10 +71,10 @@ function Navbar() {
           </nav>
 
           <div className="flex items-center gap-1">
-            <ThemeToggle className="hidden sm:inline-flex" />
+            <AppearanceMenu />
             <TallySignupButton
               size="sm"
-              className="hidden h-8 px-3.5 sm:inline-flex"
+              className="hidden h-10 rounded-full px-4 sm:inline-flex"
             >
               Join waitlist
             </TallySignupButton>
@@ -84,7 +84,7 @@ function Navbar() {
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="md:hidden"
+                  className="size-10 rounded-full lg:hidden"
                   aria-label="Open menu"
                 >
                   <Menu className="size-5" />
@@ -109,10 +109,6 @@ function Navbar() {
                   ))}
                 </nav>
                 <div className="mt-auto flex flex-col gap-2 border-t p-5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm text-muted-foreground">Theme</span>
-                    <ThemeToggle />
-                  </div>
                   <TallySignupButton className="w-full">
                     Join waitlist
                   </TallySignupButton>

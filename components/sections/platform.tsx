@@ -40,15 +40,15 @@ const apps = [
 function Platform() {
   return (
     <section
-      id="experience"
+      id="apps"
       className="relative border-t border-border/60 py-24 sm:py-28"
     >
       <Container>
         <Reveal>
           <SectionHeading
             eyebrow="Meet Calli"
-            title="A familiar place to work."
-            description="Calli is the desktop we’re designing for EuryOS. Explore the design previews for Notes, Mail, and Editor."
+            title="Apps designed together"
+            description="Notes, Mail, and Editor share the same window styles, controls, and navigation patterns."
           />
         </Reveal>
         <Stagger className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

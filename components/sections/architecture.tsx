@@ -30,7 +30,7 @@ function Band({
       className={cn(
         "flex flex-col gap-2 rounded-lg border px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between",
         highlight
-          ? "border-foreground/25 bg-muted"
+          ? "border-primary/30 bg-tint-surface"
           : "border-border/70 bg-background",
         className
       )}
@@ -44,7 +44,7 @@ function Band({
         >
           {highlight ? (
             <span
-              className="size-2 rounded-full bg-foreground"
+              className="size-2 rounded-full bg-primary"
               aria-hidden="true"
             />
           ) : null}
@@ -65,8 +65,11 @@ function Band({
 
 function StackDiagram() {
   return (
-    <div className="rounded-lg border border-border/70 bg-card p-3 shadow-sm sm:p-4">
-      <Stagger className="space-y-2">
+    <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+      <div className="flex items-center gap-2 border-b border-border bg-secondary px-4 py-3 text-sm font-medium">
+        <Boxes className="size-4 text-primary" aria-hidden /> System layers
+      </div>
+      <Stagger className="space-y-2 p-3 sm:p-4">
         <StaggerItem>
           <Band
             label="Your apps"
@@ -146,7 +149,7 @@ function Architecture() {
   return (
     <section
       id="architecture"
-      className="relative border-t border-border/60 bg-muted/20 py-24 sm:py-28"
+      className="relative scroll-mt-16 border-t border-border/60 bg-muted/20 py-24 sm:py-28"
     >
       <Container>
         <Reveal>

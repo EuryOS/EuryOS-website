@@ -28,7 +28,7 @@ function FAQ() {
   return (
     <section
       id="faq"
-      className="border-t border-border/60 bg-muted/20 py-24 sm:py-28"
+      className="scroll-mt-16 border-t border-border/60 bg-muted/35 py-24 sm:py-28"
     >
       <Container>
         <Reveal>
@@ -38,9 +38,9 @@ function FAQ() {
             description="EuryOS is in development. We will be clear where plans are still taking shape."
           />
         </Reveal>
-        <div className="mt-10 divide-y divide-border/70 border-y border-border/70">
+        <div className="mt-10 divide-y divide-border/70 rounded-2xl border border-border bg-card">
           {questions.map((item) => (
-            <details key={item.question} className="group py-5">
+            <details key={item.question} className="group px-5 py-4 sm:px-6">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-medium marker:hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
                 {item.question}
                 <span

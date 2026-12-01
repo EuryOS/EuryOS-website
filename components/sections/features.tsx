@@ -6,21 +6,18 @@ import { SelfHealing } from "@/components/sections/self-healing"
 
 const steps = [
   {
-    number: "01",
     icon: LockKeyhole,
     title: "You decide what an app can reach",
     body: "When an app requests a file, camera, or network access, EuryOS is designed to make that request clear and let you choose.",
     detail: "A request you can understand",
   },
   {
-    number: "02",
     icon: PanelsTopLeft,
     title: "Apps stay in separate spaces",
     body: "Each app is intended to run with a defined boundary, keeping its access to the rest of your system limited.",
     detail: "A boundary around each app",
   },
   {
-    number: "03",
     icon: RotateCw,
     title: "Failures stay contained",
     body: "The system is being designed so a problem in one isolated component can be recovered without taking every other part with it.",
@@ -30,10 +27,7 @@ const steps = [
 
 function Features() {
   return (
-    <section
-      id="why"
-      className="relative border-t border-border/60 py-24 sm:py-28"
-    >
+    <section id="why" className="relative scroll-mt-16 py-24 sm:py-28">
       <Container>
         <Reveal>
           <SectionHeading
@@ -45,16 +39,10 @@ function Features() {
 
         <Stagger className="mt-12 grid gap-4 lg:grid-cols-3">
           {steps.map((step, index) => (
-            <StaggerItem key={step.number}>
-              <article className="flex h-full min-h-64 flex-col rounded-xl border border-border/70 bg-card p-6 shadow-sm">
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs text-brand">
-                    {step.number}
-                  </span>
-                  <step.icon
-                    aria-hidden="true"
-                    className="size-4 text-muted-foreground"
-                  />
+            <StaggerItem key={step.title}>
+              <article className="flex h-full min-h-64 flex-col rounded-2xl border border-border bg-card p-6 shadow-sm">
+                <div className="grid size-11 place-items-center rounded-xl bg-tint-surface text-tint-ink">
+                  <step.icon aria-hidden="true" className="size-5" />
                 </div>
                 <h3 className="mt-7 text-lg font-semibold tracking-tight">
                   {step.title}

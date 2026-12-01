@@ -1,30 +1,39 @@
-import Image from "next/image"
+"use client"
 
-function CalliDesktop() {
+import Image from "next/image"
+import { useSyncExternalStore } from "react"
+import { useTheme } from "next-themes"
+
+import { useCalliAccent } from "@/components/site/use-calli-accent"
+import { cn } from "@/lib/utils"
+
+const noopSubscribe = () => () => {}
+
+export function CalliDesktop({
+  hero = false,
+  className,
+}: {
+  hero?: boolean
+  className?: string
+}) {
+  const accent = useCalliAccent()
+  const { resolvedTheme } = useTheme()
+  const mounted = useSyncExternalStore(
+    noopSubscribe,
+    () => true,
+    () => false
+  )
+  const scheme = mounted && resolvedTheme === "dark" ? "dark" : "light"
+
   return (
-    <figure>
-      <picture className="block overflow-hidden rounded-xl border border-border bg-muted shadow-xl shadow-black/10 sm:rounded-2xl">
-        <source
-          media="(width < 40rem)"
-          srcSet="/previews/calli-dash-compact.webp"
-          width={960}
-          height={990}
-        />
-        <Image
-          src="/previews/calli-dash.webp"
-          alt="Calli’s Dash with Quick settings over the Facets wallpaper"
-          width={1920}
-          height={1200}
-          loading="eager"
-          fetchPriority="high"
-          className="block h-auto w-full"
-        />
-      </picture>
-      <figcaption className="mt-3 text-center text-sm text-muted-foreground">
-        Calli Dash · desktop design preview
-      </figcaption>
-    </figure>
+    <Image
+      src={`/previews/devices/desktop-${accent}-${scheme}.webp`}
+      alt="Calli desktop with a left-edge dock and overlapping Notes and Files windows."
+      width={2160}
+      height={1360}
+      loading={hero ? "eager" : "lazy"}
+      fetchPriority={hero ? "high" : undefined}
+      className={cn("block h-auto w-full rounded-xl", className)}
+    />
   )
 }
-
-export { CalliDesktop }

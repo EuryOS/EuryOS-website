@@ -1,0 +1,171 @@
+/* Tonal color roles from the Calli design reference, revision 787bf15. */
+
+:root[data-calli-accent="iris"] {
+  --background: #f2f2ff;
+  --foreground: #171724;
+  --card: #fcfcff;
+  --popover: #fcfcff;
+  --secondary: #e3e4fc;
+  --muted: #ebebfc;
+  --muted-foreground: #66667e;
+  --accent: #dadbf9;
+  --border: #c7c8e3;
+  --primary: #6450d1;
+  --primary-foreground: #ffffff;
+  --calli-selection: #ccccf6;
+  --calli-tint-surface: #dadafe;
+  --calli-tint-ink: #2b1f63;
+}
+
+:root.dark[data-calli-accent="iris"] {
+  --background: #13131c;
+  --foreground: #e9eaf8;
+  --card: #1e1e2b;
+  --popover: #1e1e2b;
+  --secondary: #2c2b40;
+  --muted: #252435;
+  --muted-foreground: #8c8ca6;
+  --accent: #33324a;
+  --border: #45455c;
+  --primary: #b6b4fe;
+  --primary-foreground: #151423;
+  --calli-selection: #4a496b;
+  --calli-tint-surface: #3e3877;
+  --calli-tint-ink: #e5e5fe;
+}
+
+:root[data-calli-accent="persimmon"] {
+  --background: #fcf1ec;
+  --foreground: #211510;
+  --card: #fefcfb;
+  --popover: #fefcfb;
+  --secondary: #f7e1d8;
+  --muted: #f9e9e2;
+  --muted-foreground: #7b655b;
+  --accent: #f3d7cb;
+  --border: #ddc5ba;
+  --primary: #ab4501;
+  --primary-foreground: #ffffff;
+  --calli-selection: #edc8b8;
+  --calli-tint-surface: #fed4c1;
+  --calli-tint-ink: #4f1c00;
+}
+
+:root.dark[data-calli-accent="persimmon"] {
+  --background: #1a120e;
+  --foreground: #f5e8e3;
+  --card: #281c17;
+  --popover: #281c17;
+  --secondary: #3c2920;
+  --muted: #31231c;
+  --muted-foreground: #a18a7f;
+  --accent: #453026;
+  --border: #574239;
+  --primary: #ffa47a;
+  --primary-foreground: #21110a;
+  --calli-selection: #634537;
+  --calli-tint-surface: #673115;
+  --calli-tint-ink: #ffe1d3;
+}
+
+:root[data-calli-accent="lagoon"] {
+  --background: #ecf5f8;
+  --foreground: #101a1d;
+  --card: #fafdfe;
+  --popover: #fafdfe;
+  --secondary: #d9eaee;
+  --muted: #e3eff2;
+  --muted-foreground: #5b6c71;
+  --accent: #cde2e8;
+  --border: #bbcfd3;
+  --primary: #016f82;
+  --primary-foreground: #ffffff;
+  --calli-selection: #bad7df;
+  --calli-tint-surface: #bae7f3;
+  --calli-tint-ink: #02343e;
+}
+
+:root.dark[data-calli-accent="lagoon"] {
+  --background: #0e1517;
+  --foreground: #e3edf0;
+  --card: #182123;
+  --popover: #182123;
+  --secondary: #213135;
+  --muted: #1d292c;
+  --muted-foreground: #819398;
+  --accent: #27393d;
+  --border: #3a4b4f;
+  --primary: #77cde1;
+  --primary-foreground: #04191e;
+  --calli-selection: #385258;
+  --calli-tint-surface: #104a56;
+  --calli-tint-ink: #d0eef6;
+}
+
+:root[data-calli-accent="moss"] {
+  --background: #eef6ef;
+  --foreground: #121b14;
+  --card: #fbfdfb;
+  --popover: #fbfdfb;
+  --secondary: #dcebdf;
+  --muted: #e6f0e7;
+  --muted-foreground: #5f6d61;
+  --accent: #d1e4d4;
+  --border: #bfd0c2;
+  --primary: #107537;
+  --primary-foreground: #ffffff;
+  --calli-selection: #c0d9c4;
+  --calli-tint-surface: #c3eaca;
+  --calli-tint-ink: #053817;
+}
+
+:root.dark[data-calli-accent="moss"] {
+  --background: #101511;
+  --foreground: #e5eee7;
+  --card: #1a221b;
+  --popover: #1a221b;
+  --secondary: #253227;
+  --muted: #1f2921;
+  --muted-foreground: #849487;
+  --accent: #2b3a2e;
+  --border: #3e4c40;
+  --primary: #8cd19a;
+  --primary-foreground: #0c1a0f;
+  --calli-selection: #3e5342;
+  --calli-tint-surface: #234d2d;
+  --calli-tint-ink: #d6f0da;
+}
+
+:root[data-calli-accent="rose"] {
+  --background: #fdeff1;
+  --foreground: #221416;
+  --card: #fefcfc;
+  --popover: #fefcfc;
+  --secondary: #f9dfe2;
+  --muted: #fae8ea;
+  --muted-foreground: #7c6366;
+  --accent: #f5d4d9;
+  --border: #dfc2c6;
+  --primary: #b73259;
+  --primary-foreground: #ffffff;
+  --calli-selection: #f0c4ca;
+  --calli-tint-surface: #fed0d7;
+  --calli-tint-ink: #550e24;
+}
+
+:root.dark[data-calli-accent="rose"] {
+  --background: #1b1112;
+  --foreground: #f6e7e9;
+  --card: #291b1d;
+  --popover: #291b1d;
+  --secondary: #3d272a;
+  --muted: #322124;
+  --muted-foreground: #a3878b;
+  --accent: #462d32;
+  --border: #584044;
+  --primary: #ff9daf;
+  --primary-foreground: #221013;
+  --calli-selection: #654148;
+  --calli-tint-surface: #6a2939;
+  --calli-tint-ink: #fedfe3;
+}

@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "./calli-palettes.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -43,6 +44,8 @@
     --color-brand-foreground: var(--brand-foreground);
     --color-brand-muted: var(--brand-muted);
     --color-success: var(--success);
+    --color-tint-surface: var(--calli-tint-surface);
+    --color-tint-ink: var(--calli-tint-ink);
     --radius-sm: calc(var(--radius) * 0.6);
     --radius-md: calc(var(--radius) * 0.8);
     --radius-lg: var(--radius);
@@ -129,6 +132,18 @@
     --sidebar-ring: oklch(0.556 0 0);
 }
 
+html[data-calli-accent] {
+    --brand: var(--primary);
+    --brand-foreground: var(--primary-foreground);
+    --brand-muted: var(--calli-tint-surface);
+    --ring: var(--primary);
+    --input: var(--border);
+    --card-foreground: var(--foreground);
+    --popover-foreground: var(--foreground);
+    --secondary-foreground: var(--foreground);
+    --accent-foreground: var(--foreground);
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -146,7 +161,7 @@
     scroll-behavior: smooth;
     }
   ::selection {
-    background-color: color-mix(in oklch, var(--foreground) 14%, transparent);
+    background-color: var(--calli-selection);
     }
 }
 

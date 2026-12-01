@@ -1,0 +1,217 @@
+{
+  "repository": "calli-ui/design-reference",
+  "revision": "787bf1591a4fda93354f9751dfed3ed39cc45fa2",
+  "backingScale": 2,
+  "captures": [
+    {
+      "name": "desktop-iris-light",
+      "story": "calli-devices-desktop-website--workspace",
+      "selector": ".s-frame",
+      "globals": {
+        "seed": "iris",
+        "scheme": "light",
+        "wallpaper": "facets",
+        "chrome": "tonal",
+        "acrylic": "on",
+        "input": "pointer"
+      },
+      "width": 2160,
+      "height": 1360
+    },
+    {
+      "name": "desktop-iris-dark",
+      "story": "calli-devices-desktop-website--workspace",
+      "selector": ".s-frame",
+      "globals": {
+        "seed": "iris",
+        "scheme": "dark",
+        "wallpaper": "facets",
+        "chrome": "tonal",
+        "acrylic": "on",
+        "input": "pointer"
+      },
+      "width": 2160,
+      "height": 1360
+    },
+    {
+      "name": "desktop-persimmon-light",
+      "story": "calli-devices-desktop-website--workspace",
+      "selector": ".s-frame",
+      "globals": {
+        "seed": "persimmon",
+        "scheme": "light",
+        "wallpaper": "facets",
+        "chrome": "tonal",
+        "acrylic": "on",
+        "input": "pointer"
+      },
+      "width": 2160,
+      "height": 1360
+    },
+    {
+      "name": "desktop-persimmon-dark",
+      "story": "calli-devices-desktop-website--workspace",
+      "selector": ".s-frame",
+      "globals": {
+        "seed": "persimmon",
+        "scheme": "dark",
+        "wallpaper": "facets",
+        "chrome": "tonal",
+        "acrylic": "on",
+        "input": "pointer"
+      },
+      "width": 2160,
+      "height": 1360
+    },
+    {
+      "name": "desktop-lagoon-light",
+      "story": "calli-devices-desktop-website--workspace",
+      "selector": ".s-frame",
+      "globals": {
+        "seed": "lagoon",
+        "scheme": "light",
+        "wallpaper": "facets",
+        "chrome": "tonal",
+        "acrylic": "on",
+        "input": "pointer"
+      },
+      "width": 2160,
+      "height": 1360
+    },
+    {
+      "name": "desktop-lagoon-dark",
+      "story": "calli-devices-desktop-website--workspace",
+      "selector": ".s-frame",
+      "globals": {
+        "seed": "lagoon",
+        "scheme": "dark",
+        "wallpaper": "facets",
+        "chrome": "tonal",
+        "acrylic": "on",
+        "input": "pointer"
+      },
+      "width": 2160,
+      "height": 1360
+    },
+    {
+      "name": "desktop-moss-light",
+      "story": "calli-devices-desktop-website--workspace",
+      "selector": ".s-frame",
+      "globals": {
+        "seed": "moss",
+        "scheme": "light",
+        "wallpaper": "facets",
+        "chrome": "tonal",
+        "acrylic": "on",
+        "input": "pointer"
+      },
+      "width": 2160,
+      "height": 1360
+    },
+    {
+      "name": "desktop-moss-dark",
+      "story": "calli-devices-desktop-website--workspace",
+      "selector": ".s-frame",
+      "globals": {
+        "seed": "moss",
+        "scheme": "dark",
+        "wallpaper": "facets",
+        "chrome": "tonal",
+        "acrylic": "on",
+        "input": "pointer"
+      },
+      "width": 2160,
+      "height": 1360
+    },
+    {
+      "name": "desktop-rose-light",
+      "story": "calli-devices-desktop-website--workspace",
+      "selector": ".s-frame",
+      "globals": {
+        "seed": "rose",
+        "scheme": "light",
+        "wallpaper": "facets",
+        "chrome": "tonal",
+        "acrylic": "on",
+        "input": "pointer"
+      },
+      "width": 2160,
+      "height": 1360
+    },
+    {
+      "name": "desktop-rose-dark",
+      "story": "calli-devices-desktop-website--workspace",
+      "selector": ".s-frame",
+      "globals": {
+        "seed": "rose",
+        "scheme": "dark",
+        "wallpaper": "facets",
+        "chrome": "tonal",
+        "acrylic": "on",
+        "input": "pointer"
+      },
+      "width": 2160,
+      "height": 1360
+    },
+    {
+      "name": "tablet",
+      "story": "calli-devices-tablet--app-switcher",
+      "selector": ".s-frame",
+      "globals": {
+        "seed": "iris",
+        "scheme": "light",
+        "wallpaper": "facets",
+        "chrome": "tonal",
+        "acrylic": "on",
+        "input": "pointer"
+      },
+      "width": 2048,
+      "height": 1536
+    },
+    {
+      "name": "phone",
+      "story": "calli-devices-phone--lock-screen",
+      "selector": ".s-frame",
+      "globals": {
+        "seed": "iris",
+        "scheme": "light",
+        "wallpaper": "facets",
+        "chrome": "tonal",
+        "acrylic": "on",
+        "input": "pointer"
+      },
+      "width": 780,
+      "height": 1688
+    },
+    {
+      "name": "watch",
+      "story": "calli-devices-watch--face",
+      "selector": ".s-frame",
+      "globals": {
+        "seed": "iris",
+        "scheme": "light",
+        "wallpaper": "facets",
+        "chrome": "tonal",
+        "acrylic": "on",
+        "input": "pointer"
+      },
+      "width": 396,
+      "height": 484
+    },
+    {
+      "name": "hub",
+      "story": "calli-devices-hub-built-home-and-rooms--home-light",
+      "selector": ".h-screen",
+      "globals": {
+        "seed": "iris",
+        "scheme": "light",
+        "wallpaper": "facets",
+        "chrome": "tonal",
+        "acrylic": "on",
+        "input": "pointer"
+      },
+      "width": 1596,
+      "height": 956
+    }
+  ]
+}
