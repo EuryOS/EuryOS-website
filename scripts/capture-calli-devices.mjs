@@ -5,6 +5,7 @@ import { dirname, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 
 import { desktopStory } from "./calli-desktop-story.mjs"
+import { tabletStory } from "./calli-tablet-story.mjs"
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..")
 const reference = resolve(
@@ -12,10 +13,10 @@ const reference = resolve(
 )
 const base = process.argv[3] ?? "http://localhost:6006"
 const output = resolve(root, "public/previews/devices")
-const storyPath = resolve(
-  reference,
-  "src/calli/stories/WebsiteDesktop.stories.tsx"
-)
+const websiteStories = [
+  ["WebsiteDesktop.stories.tsx", desktopStory],
+  ["WebsiteTablet.stories.tsx", tabletStory],
+]
 
 const require = createRequire(import.meta.url)
 const sharp = createRequire(require.resolve("next/package.json"))("sharp")
@@ -30,8 +31,8 @@ const captures = [
     selector: ".s-frame",
   },
   {
-    name: "tablet",
-    story: "calli-devices-tablet--app-switcher",
+    name: "tablet-iris-light",
+    story: "calli-devices-tablet-website--workspace",
     selector: ".s-frame",
   },
   {
@@ -65,8 +66,13 @@ const settings = {
   input: "pointer",
 }
 
-await writeFile(storyPath, desktopStory, { flag: "wx" })
+const temporaryStories = []
 try {
+  for (const [filename, content] of websiteStories) {
+    const path = resolve(reference, "src/calli/stories", filename)
+    await writeFile(path, content, { flag: "wx" })
+    temporaryStories.push(path)
+  }
   const browser = await chromium.launch()
   try {
     const page = await browser.newPage({
@@ -134,5 +140,5 @@ try {
     await browser.close()
   }
 } finally {
-  await unlink(storyPath)
+  await Promise.all(temporaryStories.map((path) => unlink(path)))
 }

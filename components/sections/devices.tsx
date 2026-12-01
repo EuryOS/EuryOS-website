@@ -19,14 +19,15 @@ const desktop = {
 const devices = [
   {
     id: "tablet",
-    src: "/previews/devices/tablet.webp",
+    src: "/previews/devices/tablet-iris-light.webp",
     name: "Tablet",
     icon: Tablet,
     width: 2048,
     height: 1536,
     bezel: "rounded-[2.7%/3.6%]",
-    detail: "A touch-first app switcher keeps open apps side by side.",
-    alt: "Calli tablet app switcher with three open apps on the Facets wallpaper.",
+    detail:
+      "A tablet concept with an open note, a browsable sidebar, and the dock at the bottom.",
+    alt: "Calli Notes on a tablet, with a selected harbour survey note, a checklist, and a bottom dock.",
   },
   {
     id: "phone",

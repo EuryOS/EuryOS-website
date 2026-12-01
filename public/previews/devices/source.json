@@ -19,8 +19,8 @@
       "height": 1360
     },
     {
-      "name": "tablet",
-      "story": "calli-devices-tablet--app-switcher",
+      "name": "tablet-iris-light",
+      "story": "calli-devices-tablet-website--workspace",
       "selector": ".s-frame",
       "globals": {
         "seed": "iris",
